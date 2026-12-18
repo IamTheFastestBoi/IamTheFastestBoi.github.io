@@ -147,6 +147,150 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* =====================================================================
+       AÇIK GRİ KOD ARAYÜZÜ (Yayınlanan index.html içine de otomatik taşınır)
+       ===================================================================== */
+    .code-card {
+      border: 1px solid #C9C3B6;
+      background-color: #EAE7E1;
+    }
+    .code-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      background-color: #E1DDD4;
+      border-bottom: 1px solid #D4CFC3;
+    }
+    .code-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: #5C5A54;
+      min-width: 0;
+    }
+    .code-lang {
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #1A1A18;
+    }
+    .code-file {
+      text-transform: none;
+      letter-spacing: 0.01em;
+      color: #3D3B36;
+      word-break: break-all;
+    }
+    .code-lines {
+      color: #6F6C64;
+      font-variant-numeric: tabular-nums;
+    }
+    .code-copy-btn {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border: 1px solid #B8B2A6;
+      background-color: #F7F5F0;
+      color: #1A1A18;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+      flex-shrink: 0;
+    }
+    .code-copy-btn:hover {
+      border-color: #1A1A18;
+      background-color: #EFECE4;
+    }
+    .code-copy-btn.is-copied {
+      background-color: #2E5A3C;
+      border-color: #2E5A3C;
+      color: #F7F5F0;
+      font-weight: 600;
+    }
+    .code-scroll {
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background-color: #EAE7E1;
+    }
+    .code-card.is-collapsed .code-scroll {
+      max-height: 460px;
+      overflow-y: auto;
+    }
+    .code-gutter {
+      flex-shrink: 0;
+      position: sticky;
+      left: 0;
+      padding: 14px 11px 14px 13px;
+      margin: 0;
+      border-right: 1px solid #D4CFC3;
+      background-color: #E4E0D8;
+      color: #7D7970;
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      text-align: right;
+      white-space: pre;
+      user-select: none;
+      -webkit-user-select: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .code-pre {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      padding: 14px 18px;
+      background-color: transparent;
+      color: #1A1A18;
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      tab-size: 4;
+      white-space: pre;
+    }
+    .code-expand-btn {
+      display: block;
+      width: 100%;
+      padding: 8px 12px;
+      border-top: 1px solid #D4CFC3;
+      background-color: #E1DDD4;
+      color: #1A1A18;
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+    .code-expand-btn:hover {
+      background-color: #D9D4C9;
+    }
+    /* Sözdizimi renkleri (İsviçre Grid paletiyle uyumlu, sade tonlar) */
+    .tok-kw { color: #A63A2B; font-weight: 500; }
+    .tok-fn { color: #1A1A18; font-weight: 600; }
+    .tok-str { color: #2E5A3C; }
+    .tok-num { color: #1E4D5C; }
+    .tok-com { color: #6F6C64; font-style: italic; }
+    .tok-meta { color: #7A5C2E; }
+    @media (max-width: 640px) {
+      .code-gutter, .code-pre {
+        font-size: 12px;
+      }
+      .code-pre {
+        padding: 12px 14px;
+      }
+      .code-gutter {
+        padding: 12px 9px 12px 10px;
+      }
+    }
+
     #toast {
       position: fixed;
       bottom: 24px;
@@ -207,7 +351,7 @@
        ===================================================================== -->
   <footer id="site-footer" class="border-t border-[#D4CFC3] bg-[#F7F5F0] mt-16">
     <div class="max-w-[1120px] mx-auto px-4 sm:px-8 py-5 flex items-center justify-between gap-4 font-mono-swiss text-[11px] uppercase tracking-[0.08em] text-[#5C5A54]">
-      <span id="footer-copy">© 2026 Mehmet Semih Akbaş</span>
+      <span id="footer-copy" class="cursor-default select-none">© 2026 Mehmet Semih Akbaş</span>
       <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="text-[#1A1A18] font-semibold hover:underline underline-offset-4">
         ↑ Yukarı
       </button>
@@ -225,14 +369,14 @@
        ===================================================================== -->
   
 
-  <div id="toast" class="">GitHub yükleme hatası</div>
+  <div id="toast" class="">Proje kaydedildi</div>
 
   <!-- =====================================================================
        5. GÖMÜLÜ İÇERİK VERİSİ (DÜZENLEYİCİ TARAFINDAN GÜNCELLENİR)
        ===================================================================== -->
   <script id="site-data" type="application/json">
 {
-  "savedAt": 1797627538556,
+  "savedAt": 1797629819096,
   "meta": {
     "siteTitle": "Mehmet Semih Akbaş Mühendislik Blogu",
     "navBrand": "MEHMET SEMİH AKBAŞ",
@@ -270,36 +414,14 @@
   ],
   "projects": [
     {
-      "id": "prj-02",
-      "code": "PRJ-02",
-      "status": "Tamamlandı",
-      "title": "Quoridor AI Motoru",
-      "stack": "Python · Minimax · Alpha-Beta",
-      "description": "En kısa yol doğrulaması ve Alpha-Beta budamasıyla çalışan Quoridor oyun motoru.",
-      "goal": "Quoridor tahta kurallarını, duvar yerleşimi sonrası yol açıklığı kontrolünü ve arama ağacı budama yöntemlerini sade bir Python yapısıyla uygulamak.",
-      "approach": "BFS tabanlı en kısa yol sezgisel puanlaması ile derinlik sınırlı Minimax ve Alpha-Beta budama bir arada kullanıldı.",
-      "diagram": "alpha-beta"
-    },
-    {
-      "id": "prj-03",
-      "code": "PRJ-03",
-      "status": "Tamamlandı",
-      "title": "Reversi Oyun Motoru",
-      "stack": "Python · Arama Ağacı",
-      "description": "Geçerli hamle üretimi ve derinlik sınırlı karar ağacı içeren Reversi motoru.",
-      "goal": "İki kişilik sıfır toplamlı oyunlarda köşe/kenar ağırlıklı değerlendirme fonksiyonlarını ve arama performansını incelemek.",
-      "approach": "Tam kural doğrulama katmanı ve Alpha-Beta budamalı Python arama motoru ile geliştirildi.",
-      "diagram": "alpha-beta"
-    },
-    {
-      "id": "prj-04",
-      "code": "PRJ-04",
-      "status": "Tamamlandı",
-      "title": "2D Rover Kontrol Simülasyonu",
-      "stack": "Python · PID · LiDAR",
-      "description": "PID yönelim/hız kontrolü ve gürültülü LiDAR veri filtreleme simülasyonu.",
-      "goal": "Fiziksel donanıma geçmeden önce gürültülü sensör verisinin kontrol kararlarına etkisini iki boyutlu ortamda gözlemlemek.",
-      "approach": "Yapay gürültülü LiDAR mesafe verisi filtrelenerek yönelim ve hız hataları PID kontrolcü ile hareket komutlarına dönüştürüldü.",
+      "id": "prj-01-qoridor-game-with-usi-ayp",
+      "code": "PRJ-01",
+      "status": "Devam Ediyor",
+      "title": "Qoridor Game With Using Minimax And Djikstra",
+      "stack": "Python",
+      "description": "I focused on basic machine decision making by using minimax and djikstra alghorithms .",
+      "goal": "Our goal is to find one thing ; Without machine learning or hardcoding , can we built an alghorithm to find the best decision on qoridor game ? . And this alghorithm can be modified to work with other games and systems .",
+      "approach": "My idea was to find an mathematical way to define the best way . Sometimes our decision maker avoided to build obstacles , I made some changes and it doesnt make this mistake . But with this way , While I was playing the game , the decision maker made dumb decisions . Why ? because we tried to define an mathematical way to find the best way , but without proper machine learning or hard-level matrix multiplication this is what i get . A system that looks intelligent when you look at the code , but very dumb in practical stage . This system works on CPU so in practice this was my fault to design this way . If I made it to work on GPU , we could make many more matrix multiplication on our PC and we could get a proper way to find one thing . Do I have to build obstacle ?  . Our point system failed in practice . Because while there is so many situations in this system you just cant find a optimum equation . You need matrices to big matrices to find optimum point system . This is my idea . But the thing that i learned you cannot build huge minimax system without managing the number of situations you examine and i think i made a good job on this by using alpha-beta prunning . But i couldnt find the optimum point system to define the \" BEST MOVE \" .",
       "diagram": "none"
     }
   ]
@@ -307,7 +429,7 @@
 </script>
 
   <!-- =====================================================================
-       6. UYGULAMA MOTORU, INLINE SVG ŞEMALARI VE YERLEŞİK DÜZENLEYİCİ
+       6. UYGULAMA MOTORU, INLINE SVG ŞEMALARI VE KOD ARAYÜZÜ
        ===================================================================== -->
   <script id="app-script">
     // ---------------------------------------------------------------------
@@ -389,7 +511,6 @@
         <rect x="20" y="16" width="375" height="196" fill="#F7F5F0" stroke="#1A1A18" stroke-width="1"/>
         <rect x="425" y="16" width="375" height="196" fill="#F7F5F0" stroke="#1A1A18" stroke-width="1"/>
 
-        <!-- Sol: Merkezi Erken Uyarı -->
         <text x="38" y="40" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#A63A2B" letter-spacing="0.8">A) MERKEZİ ERKEN UYARI AĞI</text>
         <line x1="38" y1="50" x2="377" y2="50" stroke="#D4CFC3" stroke-width="1"/>
         <rect x="155" y="76" width="105" height="36" fill="#A63A2B"/>
@@ -405,7 +526,6 @@
         <text x="319" y="170" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9">BATARYA 3</text>
         <text x="207" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5C5A54">Tek düğüm kaybı tüm ağı etkileyebilir</text>
 
-        <!-- Sağ: Dağıtık Yerel Ağ -->
         <text x="443" y="40" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#1E4D5C" letter-spacing="0.8">B) DAĞITIK YEREL ALGILAMA</text>
         <line x1="443" y1="50" x2="782" y2="50" stroke="#D4CFC3" stroke-width="1"/>
         <line x1="510" y1="98" x2="710" y2="98" stroke="#1E4D5C" stroke-width="1.4" stroke-dasharray="4 3"/>
@@ -674,17 +794,17 @@
     }
 
     // ---------------------------------------------------------------------
-    // YAZI İÇERİĞİ AYRIŞTIRICISI (MARKUP -> İSVİÇRE GRİD HTML)
+    // YAZI İÇERİĞİ AYRIŞTIRICISI VE KOD RENKLENDİRME MOTORU
     // ---------------------------------------------------------------------
     function formatInline(text, accentColor) {
       let s = escapeHtml(text);
-      // Satır içi kod: `kod`
-      s = s.replace(/`([^`]+)`/g, '<code class="font-mono-swiss text-[0.86em] bg-[#EFECE4] border border-[#D4CFC3] px-1 py-0.5">$1</code>');
-      // Kalın: **kalın**
+      // Satır içi kod
+      s = s.replace(/`([^`]+)`/g, '<code class="font-mono-swiss text-[0.84em] bg-[#EAE7E1] border border-[#D4CFC3] text-[#1A1A18] px-1.5 py-0.5">$1</code>');
+      // Kalın
       s = s.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-[#1A1A18]">$1</strong>');
-      // İtalik: *italik*
+      // İtalik
       s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-      // Bağlantı: [metin](url)
+      // Bağlantı
       s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, label, rawUrl) => {
         const cleanUrl = sanitizeUrl(rawUrl.replace(/&amp;/g, '&'));
         if (!cleanUrl) return label;
@@ -702,250 +822,411 @@
       return '';
     }
 
-    function parseArticleMarkup(raw, accentColor, ui) {
-      const lines = String(raw ?? '').replace(/\r\n/g, '\n').split('\n');
-      const chunks = [];
-      let i = 0;
-      let proseBuffer = [];
-      let h2Count = 0;
+    // Kod bloğu dil bilgisini ve isteğe bağlı dosya adını ayırır
+    function parseCodeFenceInfo(rawInfo) {
+      const info = String(rawInfo || '').trim();
+      if (!info) return { lang: '', filename: '' };
+      const colonIdx = info.indexOf(':');
+      const spaceIdx = info.search(/\s+/);
+      if (colonIdx > 0 && (spaceIdx === -1 || colonIdx < spaceIdx)) {
+        return { lang: info.slice(0, colonIdx).trim(), filename: info.slice(colonIdx + 1).trim() };
+      }
+      if (spaceIdx > 0) {
+        return { lang: info.slice(0, spaceIdx).trim(), filename: info.slice(spaceIdx).trim() };
+      }
+      return { lang: info, filename: '' };
+    }
 
-      const flushProse = () => {
-        if (proseBuffer.length > 0) {
-          chunks.push(`<div class="font-serif-body max-w-[700px] text-[17.5px] leading-[1.82] space-y-4">${proseBuffer.join('')}</div>`);
-          proseBuffer = [];
-        }
-      };
+    function normalizeCodeLang(lang) {
+      const l = String(lang || '').toLowerCase();
+      if (l === 'py' || l === 'python' || l === 'python3') return 'python';
+      if (l === 'c' || l === 'h' || l === 'cpp' || l === 'c++' || l === 'cc' || l === 'hpp') return 'cpp';
+      if (l === 'v' || l === 'sv' || l === 'verilog' || l === 'systemverilog') return 'verilog';
+      if (l === 'js' || l === 'javascript' || l === 'ts' || l === 'typescript') return 'js';
+      if (l === 'sh' || l === 'bash' || l === 'shell' || l === 'zsh') return 'bash';
+      return '';
+    }
 
-      while (i < lines.length) {
-        const line = lines[i];
-        const trimmed = line.trim();
+    const CODE_KEYWORDS = {
+      python: new Set(['def','class','return','if','elif','else','for','while','in','not','and','or','is','import','from','as','try','except','finally','raise','with','break','continue','pass','True','False','None','lambda','yield','global','nonlocal','assert','del','async','await','match','case']),
+      cpp: new Set(['int','float','double','char','void','bool','long','short','unsigned','signed','const','static','struct','class','public','private','protected','return','if','else','for','while','do','switch','case','break','continue','default','true','false','nullptr','auto','template','typename','using','namespace','typedef','sizeof','new','delete']),
+      verilog: new Set(['module','endmodule','input','output','inout','wire','reg','logic','localparam','parameter','assign','always','always_ff','always_comb','posedge','negedge','begin','end','if','else','case','endcase','default','for','generate','endgenerate','initial','function','endfunction','task','endtask','integer']),
+      js: new Set(['const','let','var','function','return','if','else','for','while','do','switch','case','break','continue','default','try','catch','finally','throw','new','class','extends','import','export','from','true','false','null','undefined','async','await','typeof','instanceof','in','of']),
+      bash: new Set(['if','then','elif','else','fi','for','in','do','done','while','case','esac','function','return','exit','export','cd','ls','cat','echo','grep','chmod','mkdir','mv','cp','rm','python3'])
+    };
 
-        if (!trimmed) {
-          i++;
-          continue;
-        }
+    // Tek geçişli, dış bağımlılıksız sözdizimi renklendirici
+    function highlightCode(rawCode, rawLang) {
+      const lang = normalizeCodeLang(rawLang);
+      const source = String(rawCode ?? '');
+      if (!lang) return escapeHtml(source);
 
-        // Kod bloğu ```lang ... ```
-        if (trimmed.startsWith('```')) {
-          flushProse();
-          const lang = trimmed.slice(3).trim();
-          const codeLines = [];
-          i++;
-          while (i < lines.length && !lines[i].trim().startsWith('```')) {
-            codeLines.push(lines[i]);
-            i++;
-          }
-          i++; // kapanış ``` atla
-          chunks.push(`
-            <div class="max-w-[700px] my-6">
-              ${lang ? `<div class="bg-[#EFECE4] border border-b-0 border-[#1A1A18] px-3 py-1 font-mono-swiss text-[10px] uppercase tracking-[0.1em] text-[#5C5A54]">${escapeHtml(lang)}</div>` : ''}
-              <pre class="bg-[#1A1A18] text-[#F7F5F0] p-4 font-mono-swiss text-[12px] leading-relaxed overflow-x-auto">${escapeHtml(codeLines.join('\n'))}</pre>
-            </div>
-          `);
-          continue;
-        }
-
-        // Özel bloklar [[...]]
-        const scMatch = trimmed.match(/^\[\[([A-ZÇĞİÖŞÜ]+):([\s\S]*)\]\]$/);
-        if (scMatch) {
-          const kind = scMatch[1];
-          const parts = scMatch[2].split('|').map(p => p.trim());
-
-          if (kind === 'SEMA') {
-            flushProse();
-            const key = parts[0] || '';
-            const title = parts[1] || 'Şekil';
-            const note = parts[2] || '';
-            const svgMarkup = renderDiagramSvgById(key, ui);
-            if (svgMarkup) {
-              const isInteractiveIr = key === 'ir-interaktif';
-              chunks.push(`
-                <figure class="max-w-[920px] my-8 bg-[#EFECE4] border border-[#1A1A18] p-4 sm:p-5">
-                  ${isInteractiveIr ? `
-                    <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-[#D4CFC3]">
-                      <span class="font-mono-swiss text-[11px] uppercase tracking-[0.08em] font-semibold">${escapeHtml(title)}</span>
-                      <div class="flex flex-wrap gap-2">
-                        <button class="swiss-toggle ${ui.irMode === 'active' ? 'active-radar' : ''}" onclick="setIrMode('active')">Aktif Radar</button>
-                        <button class="swiss-toggle ${ui.irMode === 'passive' ? 'active-ir' : ''}" onclick="setIrMode('passive')">Pasif IR</button>
-                      </div>
-                    </div>
-                  ` : ''}
-                  <div class="overflow-x-auto">${svgMarkup}</div>
-                  <figcaption class="font-mono-swiss text-[11px] text-[#5C5A54] mt-3 pt-2.5 border-t border-[#D4CFC3]">
-                    ${escapeHtml(isInteractiveIr ? (note || title) : title)}
-                  </figcaption>
-                </figure>
-              `);
-            }
-            i++;
-            continue;
-          }
-
-          if (kind === 'NOT') {
-            const label = parts[0] || 'Not';
-            const text = parts.slice(1).join(' | ');
-            proseBuffer.push(`
-              <div class="bg-[#EFECE4] border border-[#D4CFC3] border-l-[3px] border-l-[#1A1A18] p-4 font-sans text-[14px] leading-relaxed" style="font-family:'Inter',sans-serif;">
-                <span class="font-mono-swiss text-[10.5px] uppercase tracking-[0.1em] font-semibold block mb-1">${escapeHtml(label)}</span>
-                ${formatInline(text, accentColor)}
-              </div>
-            `);
-            i++;
-            continue;
-          }
-
-          if (kind === 'CUBUK') {
-            flushProse();
-            const heading = parts[0] || 'Karşılaştırma';
-            const bars = parts.slice(1).map(entry => {
-              const cols = entry.split(';').map(x => x.trim());
-              const label = cols[0] || '';
-              const meta = cols[1] || '';
-              const pct = Math.max(0, Math.min(100, parseFloat(cols[2]) || 0));
-              const color = /^#[0-9a-fA-F]{3,6}$/.test(cols[3] || '') ? cols[3] : accentColor;
-              return `
-                <div>
-                  <div class="flex flex-wrap justify-between gap-2 font-mono-swiss text-[11px] mb-1">
-                    <span>${escapeHtml(label)}</span><span>${escapeHtml(meta)}</span>
-                  </div>
-                  <div class="w-full h-3 bg-[#F7F5F0] border border-[#1A1A18]">
-                    <div class="h-full" style="width:${pct}%; background-color:${escapeHtml(color)};"></div>
-                  </div>
-                </div>
-              `;
-            }).join('');
-            chunks.push(`
-              <div class="max-w-[920px] my-8 bg-[#EFECE4] border border-[#D4CFC3] p-5 space-y-4">
-                <p class="font-mono-swiss text-[11px] uppercase tracking-[0.08em] font-semibold text-[#1A1A18]">${escapeHtml(heading)}</p>
-                ${bars}
-              </div>
-            `);
-            i++;
-            continue;
-          }
-
-          if (kind === 'GORSEL') {
-            flushProse();
-            const imgUrl = sanitizeUrl(parts[0] || '');
-            const caption = parts[1] || '';
-            if (imgUrl) {
-              chunks.push(`
-                <figure class="max-w-[920px] my-8 bg-[#EFECE4] border border-[#1A1A18] p-4 sm:p-5">
-                  <img
-                    src="${escapeHtml(imgUrl)}"
-                    alt="${escapeHtml(caption || 'Yazı görseli')}"
-                    class="w-full h-auto block border border-[#D4CFC3] bg-[#F7F5F0]"
-                    onerror="this.onerror=null;this.src='https://placehold.co/920x420/EFECE4/5C5A54?text=Gorsel+yuklenemedi';"
-                  >
-                  ${caption ? `<figcaption class="font-mono-swiss text-[11px] text-[#5C5A54] mt-3 pt-2.5 border-t border-[#D4CFC3]">${escapeHtml(caption)}</figcaption>` : ''}
-                </figure>
-              `);
-            }
-            i++;
-            continue;
-          }
-        }
-
-        // Tablo (| ... |)
-        if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
-          const tableLines = [];
-          while (i < lines.length && lines[i].trim().startsWith('|') && lines[i].trim().endsWith('|')) {
-            tableLines.push(lines[i].trim());
-            i++;
-          }
-          if (tableLines.length >= 2) {
-            flushProse();
-            const splitRow = row => row.slice(1, -1).split('|').map(c => c.trim());
-            const headers = splitRow(tableLines[0]);
-            const isSep = /^\|?[\s:\-|\+]+\|?$/.test(tableLines[1]);
-            const bodyRows = tableLines.slice(isSep ? 2 : 1).map(splitRow);
-            chunks.push(`
-              <div class="max-w-[920px] my-8 overflow-x-auto border border-[#D4CFC3]">
-                <table class="w-full text-left border-collapse text-[13.5px]">
-                  <thead>
-                    <tr class="bg-[#EFECE4] border-b border-[#1A1A18] font-mono-swiss text-[11px] uppercase tracking-[0.06em]">
-                      ${headers.map(h => `<th class="py-3 px-4">${formatInline(h, accentColor)}</th>`).join('')}
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-[#D4CFC3]">
-                    ${bodyRows.map(cols => `
-                      <tr>
-                        ${cols.map((c, idx) => `<td class="py-3 px-4 ${idx === 0 ? 'font-medium' : 'text-[#5C5A54]'}">${formatInline(c, accentColor)}</td>`).join('')}
-                      </tr>
-                    `).join('')}
-                  </tbody>
-                </table>
-              </div>
-            `);
-            continue;
-          }
-        }
-
-        // H2 Başlık (## ...)
-        if (trimmed.startsWith('## ')) {
-          const text = trimmed.slice(3).trim();
-          const cls = h2Count === 0 ? 'doc-h2-first' : 'doc-h2';
-          h2Count++;
-          const numMatch = text.match(/^(\d+\s*\/)\s*(.+)$/);
-          const inner = numMatch
-            ? `<span class="font-mono-swiss mr-2 text-[14px]" style="color:${escapeHtml(accentColor)}">${escapeHtml(numMatch[1])}</span>${escapeHtml(numMatch[2])}`
-            : escapeHtml(text);
-          proseBuffer.push(`<h2 class="${cls} text-xl sm:text-2xl font-bold tracking-[-0.02em]" style="font-family:'Inter',sans-serif;">${inner}</h2>`);
-          i++;
-          continue;
-        }
-
-        // H3 Alt Başlık (### ...)
-        if (trimmed.startsWith('### ')) {
-          proseBuffer.push(`<h3 class="text-lg font-bold tracking-[-0.01em] pt-3" style="font-family:'Inter',sans-serif;">${escapeHtml(trimmed.slice(4).trim())}</h3>`);
-          i++;
-          continue;
-        }
-
-        // Çekme alıntı (> ...)
-        if (trimmed.startsWith('> ')) {
-          const qLines = [];
-          while (i < lines.length && lines[i].trim().startsWith('> ')) {
-            qLines.push(lines[i].trim().slice(2));
-            i++;
-          }
-          proseBuffer.push(`<blockquote class="my-7 py-4 border-t border-b border-[#1A1A18] text-[19px] sm:text-[21px] italic leading-[1.5] text-[#1A1A18]">${formatInline(qLines.join(' '), accentColor)}</blockquote>`);
-          continue;
-        }
-
-        // Madde listesi (- ...)
-        if (trimmed.startsWith('- ')) {
-          const items = [];
-          while (i < lines.length && lines[i].trim().startsWith('- ')) {
-            items.push(lines[i].trim().slice(2));
-            i++;
-          }
-          proseBuffer.push(`<ul class="list-disc pl-5 space-y-1.5">${items.map(it => `<li>${formatInline(it, accentColor)}</li>`).join('')}</ul>`);
-          continue;
-        }
-
-        // Normal paragraf
-        const pLines = [trimmed];
-        i++;
-        while (
-          i < lines.length &&
-          lines[i].trim() &&
-          !lines[i].trim().startsWith('## ') &&
-          !lines[i].trim().startsWith('### ') &&
-          !lines[i].trim().startsWith('> ') &&
-          !lines[i].trim().startsWith('- ') &&
-          !lines[i].trim().startsWith('```') &&
-          !lines[i].trim().startsWith('|') &&
-          !/^\[\[[A-ZÇĞİÖŞÜ]+:/.test(lines[i].trim())
-        ) {
-          pLines.push(lines[i].trim());
-          i++;
-        }
-        proseBuffer.push(`<p>${formatInline(pLines.join(' '), accentColor)}</p>`);
+      const kwSet = CODE_KEYWORDS[lang];
+      let pattern;
+      if (lang === 'python') {
+        pattern = /("""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|[rRbBuUfF]{0,2}"(?:\\.|[^"\\\n])*"|[rRbBuUfF]{0,2}'(?:\\.|[^'\\\n])*'|#[^\n]*|@[A-Za-z_][A-Za-z0-9_.]*|\b(?:0[xXbBoO][0-9a-fA-F_]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+      } else if (lang === 'bash') {
+        pattern = /("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|#[^\n]*|\$[A-Za-z_][A-Za-z0-9_]*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+      } else {
+        pattern = /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|#[A-Za-z_]+|`[A-Za-z_]+|\b(?:0[xXbBoO][0-9a-fA-F_]+|\d+'[bBhHdDoO][0-9a-fA-F_xXzZ]+|\d+(?:\.\d+)?)\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
       }
 
-      flushProse();
-      return chunks.join('');
+      let out = '';
+      let lastIndex = 0;
+      let prevToken = '';
+      let m;
+      while ((m = pattern.exec(source)) !== null) {
+        if (m.index > lastIndex) {
+          out += escapeHtml(source.slice(lastIndex, m.index));
+        }
+        const tok = m[0];
+        const esc = escapeHtml(tok);
+
+        if (
+          ((lang === 'python' || lang === 'bash') && tok.startsWith('#')) ||
+          (lang !== 'python' && lang !== 'bash' && (tok.startsWith('//') || tok.startsWith('/*')))
+        ) {
+          out += `<span class="tok-com">${esc}</span>`;
+        } else if (/^[rRbBuUfF]{0,2}["']/.test(tok)) {
+          out += `<span class="tok-str">${esc}</span>`;
+        } else if (lang === 'python' && tok.startsWith('@')) {
+          out += `<span class="tok-meta">${esc}</span>`;
+        } else if (lang === 'bash' && tok.startsWith('$')) {
+          out += `<span class="tok-num">${esc}</span>`;
+        } else if ((lang === 'cpp' && tok.startsWith('#')) || (lang === 'verilog' && tok.startsWith('`'))) {
+          out += `<span class="tok-meta">${esc}</span>`;
+        } else if (/^\d/.test(tok)) {
+          out += `<span class="tok-num">${esc}</span>`;
+        } else if (kwSet && kwSet.has(tok)) {
+          out += `<span class="tok-kw">${esc}</span>`;
+          prevToken = tok;
+          lastIndex = pattern.lastIndex;
+          continue;
+        } else if (lang === 'python' && (prevToken === 'def' || prevToken === 'class')) {
+          out += `<span class="tok-fn">${esc}</span>`;
+        } else if ((lang === 'js' || lang === 'cpp') && prevToken === 'function') {
+          out += `<span class="tok-fn">${esc}</span>`;
+        } else {
+          out += esc;
+        }
+
+        if (tok.trim()) prevToken = tok;
+        lastIndex = pattern.lastIndex;
+      }
+      if (lastIndex < source.length) {
+        out += escapeHtml(source.slice(lastIndex));
+      }
+      return out;
+    }
+
+    // Kod bloğunu biçimsiz, saf metin olarak panoya kopyalar
+    function copyCodeBlock(btn) {
+      try {
+        const card = btn.closest('.code-card');
+        const codeEl = card ? card.querySelector('.code-pre code') : null;
+        if (!codeEl) return;
+        const text = codeEl.textContent || '';
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+
+        btn.textContent = 'Kopyalandı';
+        btn.classList.add('is-copied');
+        clearTimeout(btn.__copyTimer);
+        btn.__copyTimer = setTimeout(() => {
+          btn.textContent = 'Kopyala';
+          btn.classList.remove('is-copied');
+        }, 1800);
+        showToast('Kod kopyalandı');
+      } catch (e) {
+        showToast('Kod kopyalanamadı');
+      }
+    }
+
+    function toggleCodeExpand(btn) {
+      const card = btn.closest('.code-card');
+      if (!card) return;
+      const collapsed = card.classList.toggle('is-collapsed');
+      const total = btn.getAttribute('data-lines') || '';
+      btn.textContent = collapsed ? `Tüm kodu göster (${total} satır) ↓` : 'Kodu daralt ↑';
+    }
+
+    function parseArticleMarkup(raw, accentColor, ui) {
+      try {
+        const lines = String(raw ?? '').replace(/\r\n/g, '\n').split('\n');
+        const chunks = [];
+        const FENCE = '\x60\x60\x60';
+        let i = 0;
+        let proseBuffer = [];
+        let h2Count = 0;
+
+        const flushProse = () => {
+          if (proseBuffer.length > 0) {
+            chunks.push(`<div class="font-serif-body max-w-[700px] text-[17.5px] leading-[1.82] space-y-4">${proseBuffer.join('')}</div>`);
+            proseBuffer = [];
+          }
+        };
+
+        while (i < lines.length) {
+          const line = lines[i];
+          const trimmed = line.trim();
+
+          if (!trimmed) {
+            i++;
+            continue;
+          }
+
+          // Açık gri kod bloğu arayüzü
+          if (trimmed.startsWith(FENCE)) {
+            flushProse();
+            const { lang, filename } = parseCodeFenceInfo(trimmed.slice(3));
+            const codeLines = [];
+            i++;
+            while (i < lines.length && !lines[i].trim().startsWith(FENCE)) {
+              codeLines.push(lines[i]);
+              i++;
+            }
+            i++; // kapanış çitini atla
+
+            const rawCode = codeLines.join('\n');
+            const highlighted = highlightCode(rawCode, lang);
+            const showGutter = codeLines.length > 1;
+            const lineNums = showGutter ? codeLines.map((_, idx) => idx + 1).join('\n') : '';
+            const isLong = codeLines.length > 35;
+
+            const lowLang = lang.toLowerCase();
+            const displayLang = !lang ? 'KOD' : ((lowLang === 'text' || lowLang === 'txt') ? 'METİN' : lang);
+            const metaParts = [`<span class="code-lang">${escapeHtml(displayLang)}</span>`];
+            if (filename) metaParts.push(`<span class="code-file">${escapeHtml(filename)}</span>`);
+            if (codeLines.length > 0) metaParts.push(`<span class="code-lines">${codeLines.length} satır</span>`);
+
+            chunks.push(`
+              <div class="code-card max-w-[820px] my-7${isLong ? ' is-collapsed' : ''}">
+                <div class="code-header">
+                  <div class="code-meta">${metaParts.join('<span class="text-[#B8B2A6]" aria-hidden="true">·</span>')}</div>
+                  <button type="button" onclick="copyCodeBlock(this)" class="code-copy-btn">Kopyala</button>
+                </div>
+                <div class="code-scroll">
+                  ${showGutter ? `<div class="code-gutter" aria-hidden="true">${lineNums}</div>` : ''}
+                  <pre class="code-pre"><code>${highlighted}</code></pre>
+                </div>
+                ${isLong ? `<button type="button" onclick="toggleCodeExpand(this)" data-lines="${codeLines.length}" class="code-expand-btn">Tüm kodu göster (${codeLines.length} satır) ↓</button>` : ''}
+              </div>
+            `);
+            continue;
+          }
+
+          // Özel bloklar [[...]]
+          const scMatch = trimmed.match(/^\[\[([A-ZÇĞİÖŞÜ]+):([\s\S]*)\]\]$/);
+          if (scMatch) {
+            const kind = scMatch[1];
+            const parts = scMatch[2].split('|').map(p => p.trim());
+
+            if (kind === 'SEMA') {
+              flushProse();
+              const key = parts[0] || '';
+              const title = parts[1] || 'Şekil';
+              const note = parts[2] || '';
+              const svgMarkup = renderDiagramSvgById(key, ui);
+              if (svgMarkup) {
+                const isInteractiveIr = key === 'ir-interaktif';
+                chunks.push(`
+                  <figure class="max-w-[920px] my-8 bg-[#EFECE4] border border-[#1A1A18] p-4 sm:p-5">
+                    ${isInteractiveIr ? `
+                      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-[#D4CFC3]">
+                        <span class="font-mono-swiss text-[11px] uppercase tracking-[0.08em] font-semibold">${escapeHtml(title)}</span>
+                        <div class="flex flex-wrap gap-2">
+                          <button class="swiss-toggle ${ui.irMode === 'active' ? 'active-radar' : ''}" onclick="setIrMode('active')">Aktif Radar</button>
+                          <button class="swiss-toggle ${ui.irMode === 'passive' ? 'active-ir' : ''}" onclick="setIrMode('passive')">Pasif IR</button>
+                        </div>
+                      </div>
+                    ` : ''}
+                    <div class="overflow-x-auto">${svgMarkup}</div>
+                    <figcaption class="font-mono-swiss text-[11px] text-[#5C5A54] mt-3 pt-2.5 border-t border-[#D4CFC3]">
+                      ${escapeHtml(isInteractiveIr ? (note || title) : title)}
+                    </figcaption>
+                  </figure>
+                `);
+              }
+              i++;
+              continue;
+            }
+
+            if (kind === 'NOT') {
+              const label = parts[0] || 'Not';
+              const text = parts.slice(1).join(' | ');
+              proseBuffer.push(`
+                <div class="bg-[#EFECE4] border border-[#D4CFC3] border-l-[3px] border-l-[#1A1A18] p-4 font-sans text-[14px] leading-relaxed" style="font-family:'Inter',sans-serif;">
+                  <span class="font-mono-swiss text-[10.5px] uppercase tracking-[0.1em] font-semibold block mb-1">${escapeHtml(label)}</span>
+                  ${formatInline(text, accentColor)}
+                </div>
+              `);
+              i++;
+              continue;
+            }
+
+            if (kind === 'CUBUK') {
+              flushProse();
+              const heading = parts[0] || 'Karşılaştırma';
+              const bars = parts.slice(1).map(entry => {
+                const cols = entry.split(';').map(x => x.trim());
+                const label = cols[0] || '';
+                const meta = cols[1] || '';
+                const pct = Math.max(0, Math.min(100, parseFloat(cols[2]) || 0));
+                const color = /^#[0-9a-fA-F]{3,6}$/.test(cols[3] || '') ? cols[3] : accentColor;
+                return `
+                  <div>
+                    <div class="flex flex-wrap justify-between gap-2 font-mono-swiss text-[11px] mb-1">
+                      <span>${escapeHtml(label)}</span><span>${escapeHtml(meta)}</span>
+                    </div>
+                    <div class="w-full h-3 bg-[#F7F5F0] border border-[#1A1A18]">
+                      <div class="h-full" style="width:${pct}%; background-color:${escapeHtml(color)};"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('');
+              chunks.push(`
+                <div class="max-w-[920px] my-8 bg-[#EFECE4] border border-[#D4CFC3] p-5 space-y-4">
+                  <p class="font-mono-swiss text-[11px] uppercase tracking-[0.08em] font-semibold text-[#1A1A18]">${escapeHtml(heading)}</p>
+                  ${bars}
+                </div>
+              `);
+              i++;
+              continue;
+            }
+
+            if (kind === 'GORSEL') {
+              flushProse();
+              const imgUrl = sanitizeUrl(parts[0] || '');
+              const caption = parts[1] || '';
+              if (imgUrl) {
+                chunks.push(`
+                  <figure class="max-w-[920px] my-8 bg-[#EFECE4] border border-[#1A1A18] p-4 sm:p-5">
+                    <img
+                      src="${escapeHtml(imgUrl)}"
+                      alt="${escapeHtml(caption || 'Yazı görseli')}"
+                      class="w-full h-auto block border border-[#D4CFC3] bg-[#F7F5F0]"
+                      onerror="this.onerror=null;this.src='https://placehold.co/920x420/EFECE4/5C5A54?text=Gorsel+yuklenemedi';"
+                    >
+                    ${caption ? `<figcaption class="font-mono-swiss text-[11px] text-[#5C5A54] mt-3 pt-2.5 border-t border-[#D4CFC3]">${escapeHtml(caption)}</figcaption>` : ''}
+                  </figure>
+                `);
+              }
+              i++;
+              continue;
+            }
+          }
+
+          // Tablo (| ... |)
+          if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+            const tableLines = [];
+            while (i < lines.length && lines[i].trim().startsWith('|') && lines[i].trim().endsWith('|')) {
+              tableLines.push(lines[i].trim());
+              i++;
+            }
+            if (tableLines.length >= 2) {
+              flushProse();
+              const splitRow = row => row.slice(1, -1).split('|').map(c => c.trim());
+              const headers = splitRow(tableLines[0]);
+              const isSep = /^\|?[\s:\-|+]+\|?$/.test(tableLines[1]);
+              const bodyRows = tableLines.slice(isSep ? 2 : 1).map(splitRow);
+              chunks.push(`
+                <div class="max-w-[920px] my-8 overflow-x-auto border border-[#D4CFC3]">
+                  <table class="w-full text-left border-collapse text-[13.5px]">
+                    <thead>
+                      <tr class="bg-[#EFECE4] border-b border-[#1A1A18] font-mono-swiss text-[11px] uppercase tracking-[0.06em]">
+                        ${headers.map(h => `<th class="py-3 px-4">${formatInline(h, accentColor)}</th>`).join('')}
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#D4CFC3]">
+                      ${bodyRows.map(cols => `
+                        <tr>
+                          ${cols.map((c, idx) => `<td class="py-3 px-4 ${idx === 0 ? 'font-medium' : 'text-[#5C5A54]'}">${formatInline(c, accentColor)}</td>`).join('')}
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              `);
+              continue;
+            }
+          }
+
+          // H2 Başlık (## ...)
+          if (trimmed.startsWith('## ')) {
+            const text = trimmed.slice(3).trim();
+            const cls = h2Count === 0 ? 'doc-h2-first' : 'doc-h2';
+            h2Count++;
+            const numMatch = text.match(/^(\d+\s*\/)\s*(.+)$/);
+            const inner = numMatch
+              ? `<span class="font-mono-swiss mr-2 text-[14px]" style="color:${escapeHtml(accentColor)}">${escapeHtml(numMatch[1])}</span>${escapeHtml(numMatch[2])}`
+              : escapeHtml(text);
+            proseBuffer.push(`<h2 class="${cls} text-xl sm:text-2xl font-bold tracking-[-0.02em]" style="font-family:'Inter',sans-serif;">${inner}</h2>`);
+            i++;
+            continue;
+          }
+
+          // H3 Alt Başlık (### ...)
+          if (trimmed.startsWith('### ')) {
+            proseBuffer.push(`<h3 class="text-lg font-bold tracking-[-0.01em] pt-3" style="font-family:'Inter',sans-serif;">${escapeHtml(trimmed.slice(4).trim())}</h3>`);
+            i++;
+            continue;
+          }
+
+          // Çekme alıntı (> ...)
+          if (trimmed.startsWith('> ')) {
+            const qLines = [];
+            while (i < lines.length && lines[i].trim().startsWith('> ')) {
+              qLines.push(lines[i].trim().slice(2));
+              i++;
+            }
+            proseBuffer.push(`<blockquote class="my-7 py-4 border-t border-b border-[#1A1A18] text-[19px] sm:text-[21px] italic leading-[1.5] text-[#1A1A18]">${formatInline(qLines.join(' '), accentColor)}</blockquote>`);
+            continue;
+          }
+
+          // Madde listesi (- ...)
+          if (trimmed.startsWith('- ')) {
+            const items = [];
+            while (i < lines.length && lines[i].trim().startsWith('- ')) {
+              items.push(lines[i].trim().slice(2));
+              i++;
+            }
+            proseBuffer.push(`<ul class="list-disc pl-5 space-y-1.5">${items.map(it => `<li>${formatInline(it, accentColor)}</li>`).join('')}</ul>`);
+            continue;
+          }
+
+          // Normal paragraf
+          const pLines = [trimmed];
+          i++;
+          while (
+            i < lines.length &&
+            lines[i].trim() &&
+            !lines[i].trim().startsWith('## ') &&
+            !lines[i].trim().startsWith('### ') &&
+            !lines[i].trim().startsWith('> ') &&
+            !lines[i].trim().startsWith('- ') &&
+            !lines[i].trim().startsWith(FENCE) &&
+            !lines[i].trim().startsWith('|') &&
+            !/^\[\[[A-ZÇĞİÖŞÜ]+:/.test(lines[i].trim())
+          ) {
+            pLines.push(lines[i].trim());
+            i++;
+          }
+          proseBuffer.push(`<p>${formatInline(pLines.join(' '), accentColor)}</p>`);
+        }
+
+        flushProse();
+        return chunks.join('');
+      } catch (e) {
+        console.error('Yazı içeriği çizilirken hata:', e);
+        return `<div class="bg-[#EFECE4] border border-[#A63A2B] p-4 font-mono-swiss text-[12px] text-[#A63A2B]">Yazı içeriği işlenirken bir hata oluştu.</div>`;
+      }
     }
 
     // ---------------------------------------------------------------------
@@ -1469,15 +1750,22 @@
     function render() {
       const root = document.getElementById('app-root');
       const footer = document.getElementById('site-footer');
+      if (!root || !footer) return;
 
-      if (state.view === 'article') {
-        root.innerHTML = renderArticleView();
-        footer.classList.add('hidden');
-      } else if (state.view === 'project') {
-        root.innerHTML = renderProjectView();
-        footer.classList.add('hidden');
-      } else {
-        root.innerHTML = renderHome();
+      try {
+        if (state.view === 'article') {
+          root.innerHTML = renderArticleView();
+          footer.classList.add('hidden');
+        } else if (state.view === 'project') {
+          root.innerHTML = renderProjectView();
+          footer.classList.add('hidden');
+        } else {
+          root.innerHTML = renderHome();
+          footer.classList.remove('hidden');
+        }
+      } catch (e) {
+        console.error('Sayfa çizilirken hata oluştu:', e);
+        root.innerHTML = `<div class="my-12 p-6 bg-[#EFECE4] border border-[#A63A2B] font-mono-swiss text-[12px] text-[#A63A2B]">Sayfa yüklenirken beklenmeyen bir hata oluştu. Lütfen sayfayı yenileyin.</div>`;
         footer.classList.remove('hidden');
       }
     }
@@ -1491,7 +1779,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
     window.addEventListener('scroll', () => {
@@ -1510,7 +1798,7 @@
   </script>
 
   <!-- =====================================================================
-       7. YÖNETİCİ GİRİŞİ, YERLEŞİK DÜZENLEYİCİ VE İKİ MODLU DIŞA AKTARMA
+       7. YÖNETİCİ GİRİŞİ, YERLEŞİK DÜZENLEYİCİ VE GITHUB CANLI YAYIN
           (Yayın index.html dışa aktarıldığında bu blok tamamen silinir)
        ===================================================================== -->
   
