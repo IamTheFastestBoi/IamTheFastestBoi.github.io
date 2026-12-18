@@ -324,15 +324,15 @@
     <div class="max-w-[1120px] mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
       <button id="nav-brand" onclick="goHomeTop()" class="font-mono-swiss text-[12px] sm:text-[13px] font-semibold tracking-[0.12em] uppercase text-[#1A1A18] hover:text-[#A63A2B] transition-colors text-left">MEHMET SEMİH AKBAŞ</button>
 
-      <nav aria-label="Ana menü" class="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2">
+      <nav aria-label="Main menu" class="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2">
         <button onclick="goToSection('yazilar')" class="font-mono-swiss text-[11px] sm:text-[11.5px] uppercase tracking-[0.08em] text-[#1A1A18] hover:underline underline-offset-4">
-          01 / YAZILAR
+          01 / ARTICLES
         </button>
         <button onclick="goToSection('projeler')" class="font-mono-swiss text-[11px] sm:text-[11.5px] uppercase tracking-[0.08em] text-[#1A1A18] hover:underline underline-offset-4">
-          02 / PROJELER
+          02 / PROJECTS
         </button>
         <button onclick="goToSection('hakkimda')" class="font-mono-swiss text-[11px] sm:text-[11.5px] uppercase tracking-[0.08em] text-[#1A1A18] hover:underline underline-offset-4">
-          03 / HAKKIMDA
+          03 / ABOUT
         </button>
         
         
@@ -349,11 +349,11 @@
   <!-- =====================================================================
        3. ALT BİLGİ (FOOTER)
        ===================================================================== -->
-  <footer id="site-footer" class="border-t border-[#D4CFC3] bg-[#F7F5F0] mt-16 hidden">
+  <footer id="site-footer" class="border-t border-[#D4CFC3] bg-[#F7F5F0] mt-16">
     <div class="max-w-[1120px] mx-auto px-4 sm:px-8 py-5 flex items-center justify-between gap-4 font-mono-swiss text-[11px] uppercase tracking-[0.08em] text-[#5C5A54]">
       <span id="footer-copy" class="cursor-default select-none">© 2026 Mehmet Semih Akbaş</span>
       <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="text-[#1A1A18] font-semibold hover:underline underline-offset-4">
-        ↑ Yukarı
+        ↑ Top
       </button>
     </div>
   </footer>
@@ -375,14 +375,14 @@
        ===================================================================== -->
   
 
-  <div id="toast" class="">Proje kaydedildi</div>
+  <div id="toast" class="">Kategori silindi</div>
 
   <!-- =====================================================================
        5. GÖMÜLÜ İÇERİK VERİSİ (DÜZENLEYİCİ TARAFINDAN GÜNCELLENİR)
        ===================================================================== -->
   <script id="site-data" type="application/json">
 {
-  "savedAt": 1797630748707,
+  "savedAt": 1797631048009,
   "meta": {
     "siteTitle": "Mehmet Semih Akbaş Mühendislik Blogu",
     "navBrand": "MEHMET SEMİH AKBAŞ",
@@ -408,24 +408,7 @@
       }
     ]
   },
-  "categories": [
-    {
-      "id": "algoritma",
-      "num": "01",
-      "name": "ALGORİTMA",
-      "accent": "#1e4d5c",
-      "scope": "",
-      "subcategories": [
-        {
-          "id": "the-qoridor-code",
-          "code": "QORİDOR",
-          "name": "THE QORİDOR CODE",
-          "scope": "",
-          "articles": []
-        }
-      ]
-    }
-  ],
+  "categories": [],
   "projects": [
     {
       "id": "prj-01-qoridor-game-with-usi-ayp",
@@ -703,9 +686,9 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast('E-posta kopyalandı');
+        showToast('Email copied');
       } catch (e) {
-        showToast('Kopyalanamadı');
+        showToast('Copy failed');
       }
     }
 
@@ -737,10 +720,10 @@
       return {
         savedAt: 1,
         meta: {
-          siteTitle: 'Mehmet Semih Akbaş Mühendislik Blogu',
+          siteTitle: 'Mehmet Semih Akbaş Engineering Blog',
           navBrand: 'MEHMET SEMİH AKBAŞ',
           ownerName: 'Mehmet Semih Akbaş',
-          mastheadLine: 'YAZILAR · PROJELER · HAKKIMDA',
+          mastheadLine: 'ARTICLES · PROJECTS · ABOUT',
           adminSalt: '',
           adminPasswordHash: '',
           aboutParagraphs: [],
@@ -792,7 +775,7 @@
 
     function applyChrome() {
       const m = siteData.meta;
-      document.title = m.siteTitle || 'Mühendislik Blogu';
+      document.title = m.siteTitle || 'Engineering Blog';
       const brandEl = document.getElementById('nav-brand');
       if (brandEl) brandEl.textContent = m.navBrand || m.ownerName || 'BLOG';
 
@@ -951,16 +934,16 @@
         document.execCommand('copy');
         document.body.removeChild(ta);
 
-        btn.textContent = 'Kopyalandı';
+        btn.textContent = 'Copied';
         btn.classList.add('is-copied');
         clearTimeout(btn.__copyTimer);
         btn.__copyTimer = setTimeout(() => {
-          btn.textContent = 'Kopyala';
+          btn.textContent = 'Copy';
           btn.classList.remove('is-copied');
         }, 1800);
-        showToast('Kod kopyalandı');
+        showToast('Code copied');
       } catch (e) {
-        showToast('Kod kopyalanamadı');
+        showToast('Failed to copy code');
       }
     }
 
@@ -969,7 +952,7 @@
       if (!card) return;
       const collapsed = card.classList.toggle('is-collapsed');
       const total = btn.getAttribute('data-lines') || '';
-      btn.textContent = collapsed ? `Tüm kodu göster (${total} satır) ↓` : 'Kodu daralt ↑';
+      btn.textContent = collapsed ? `Show full code (${total} lines) ↓` : 'Collapse code ↑';
     }
 
     // 3+ ters tırnak, tilde (~~~) ve Türkçe klavye ´´´ kod çitlerini tanır
@@ -1032,22 +1015,22 @@
             const isLong = codeLines.length > 35;
 
             const lowLang = lang.toLowerCase();
-            const displayLang = !lang ? 'KOD' : ((lowLang === 'text' || lowLang === 'txt') ? 'METİN' : lang);
+            const displayLang = !lang ? 'CODE' : ((lowLang === 'text' || lowLang === 'txt') ? 'TEXT' : lang);
             const metaParts = [`<span class="code-lang">${escapeHtml(displayLang)}</span>`];
             if (filename) metaParts.push(`<span class="code-file">${escapeHtml(filename)}</span>`);
-            if (codeLines.length > 0) metaParts.push(`<span class="code-lines">${codeLines.length} satır</span>`);
+            if (codeLines.length > 0) metaParts.push(`<span class="code-lines">${codeLines.length} ${codeLines.length === 1 ? 'line' : 'lines'}</span>`);
 
             chunks.push(`
               <div class="code-card max-w-[820px] my-7${isLong ? ' is-collapsed' : ''}">
                 <div class="code-header">
                   <div class="code-meta">${metaParts.join('<span class="text-[#B8B2A6]" aria-hidden="true">·</span>')}</div>
-                  <button type="button" onclick="copyCodeBlock(this)" class="code-copy-btn">Kopyala</button>
+                  <button type="button" onclick="copyCodeBlock(this)" class="code-copy-btn">Copy</button>
                 </div>
                 <div class="code-scroll">
                   ${showGutter ? `<div class="code-gutter" aria-hidden="true">${lineNums}</div>` : ''}
                   <pre class="code-pre"><code>${highlighted}</code></pre>
                 </div>
-                ${isLong ? `<button type="button" onclick="toggleCodeExpand(this)" data-lines="${codeLines.length}" class="code-expand-btn">Tüm kodu göster (${codeLines.length} satır) ↓</button>` : ''}
+                ${isLong ? `<button type="button" onclick="toggleCodeExpand(this)" data-lines="${codeLines.length}" class="code-expand-btn">Show full code (${codeLines.length} lines) ↓</button>` : ''}
               </div>
             `);
             continue;
@@ -1062,7 +1045,7 @@
             if (kind === 'SEMA') {
               flushProse();
               const key = parts[0] || '';
-              const title = parts[1] || 'Şekil';
+              const title = parts[1] || 'Figure';
               const note = parts[2] || '';
               const svgMarkup = renderDiagramSvgById(key, ui);
               if (svgMarkup) {
@@ -1073,8 +1056,8 @@
                       <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-[#D4CFC3]">
                         <span class="font-mono-swiss text-[11px] uppercase tracking-[0.08em] font-semibold">${escapeHtml(title)}</span>
                         <div class="flex flex-wrap gap-2">
-                          <button class="swiss-toggle ${ui.irMode === 'active' ? 'active-radar' : ''}" onclick="setIrMode('active')">Aktif Radar</button>
-                          <button class="swiss-toggle ${ui.irMode === 'passive' ? 'active-ir' : ''}" onclick="setIrMode('passive')">Pasif IR</button>
+                          <button class="swiss-toggle ${ui.irMode === 'active' ? 'active-radar' : ''}" onclick="setIrMode('active')">Active Radar</button>
+                          <button class="swiss-toggle ${ui.irMode === 'passive' ? 'active-ir' : ''}" onclick="setIrMode('passive')">Passive IR</button>
                         </div>
                       </div>
                     ` : ''}
@@ -1090,7 +1073,7 @@
             }
 
             if (kind === 'NOT') {
-              const label = parts[0] || 'Not';
+              const label = parts[0] || 'Note';
               const text = parts.slice(1).join(' | ');
               proseBuffer.push(`
                 <div class="bg-[#EFECE4] border border-[#D4CFC3] border-l-[3px] border-l-[#1A1A18] p-4 font-sans text-[14px] leading-relaxed" style="font-family:'Inter',sans-serif;">
@@ -1104,7 +1087,7 @@
 
             if (kind === 'CUBUK') {
               flushProse();
-              const heading = parts[0] || 'Karşılaştırma';
+              const heading = parts[0] || 'Comparison';
               const bars = parts.slice(1).map(entry => {
                 const cols = entry.split(';').map(x => x.trim());
                 const label = cols[0] || '';
@@ -1141,7 +1124,7 @@
                   <figure class="max-w-[920px] my-8 bg-[#EFECE4] border border-[#1A1A18] p-4 sm:p-5">
                     <img
                       src="${escapeHtml(imgUrl)}"
-                      alt="${escapeHtml(caption || 'Yazı görseli')}"
+                      alt="${escapeHtml(caption || 'Article image')}"
                       class="w-full h-auto block border border-[#D4CFC3] bg-[#F7F5F0]"
                       onerror="this.onerror=null;this.src='https://placehold.co/920x420/EFECE4/5C5A54?text=Gorsel+yuklenemedi';"
                     >
@@ -1256,7 +1239,7 @@
         return chunks.join('');
       } catch (e) {
         console.error('Yazı içeriği çizilirken hata:', e);
-        return `<div class="bg-[#EFECE4] border border-[#A63A2B] p-4 font-mono-swiss text-[12px] text-[#A63A2B]">Yazı içeriği işlenirken bir hata oluştu.</div>`;
+        return `<div class="bg-[#EFECE4] border border-[#A63A2B] p-4 font-mono-swiss text-[12px] text-[#A63A2B]">An error occurred while rendering this content.</div>`;
       }
     }
 
@@ -1380,7 +1363,7 @@
       const sub = findSubcategory(cat, state.selectedSubId);
 
       const crumbs = [
-        `<button onclick="dirResetRoot()" class="hover:text-[#1A1A18] ${!cat ? 'text-[#1A1A18] font-semibold' : 'text-[#5C5A54]'} shrink-0">KATEGORİLER</button>`
+        `<button onclick="dirResetRoot()" class="hover:text-[#1A1A18] ${!cat ? 'text-[#1A1A18] font-semibold' : 'text-[#5C5A54]'} shrink-0">CATEGORIES</button>`
       ];
       if (cat) {
         crumbs.push(`<span class="text-[#D4CFC3] shrink-0">→</span>`);
@@ -1392,14 +1375,14 @@
       }
 
       const backBtn = cat
-        ? `<button onclick="dirGoBack()" class="font-mono-swiss text-[11px] uppercase tracking-[0.06em] px-2.5 py-1 border border-[#1A1A18] hover:bg-[#1A1A18] hover:text-[#F7F5F0] transition-colors shrink-0">← geri</button>`
+        ? `<button onclick="dirGoBack()" class="font-mono-swiss text-[11px] uppercase tracking-[0.06em] px-2.5 py-1 border border-[#1A1A18] hover:bg-[#1A1A18] hover:text-[#F7F5F0] transition-colors shrink-0">← Back</button>`
         : '';
 
       let bodyHtml = '';
 
       if (!cat) {
         if (siteData.categories.length === 0) {
-          bodyHtml = `<div class="border-b border-[#1A1A18] py-8 px-4 text-[#5C5A54] text-[14.5px]">Henüz kategori eklenmedi.</div>`;
+          bodyHtml = `<div class="border-b border-[#1A1A18] py-8 px-4 text-[#5C5A54] text-[14.5px]">No categories added yet.</div>`;
         } else {
           bodyHtml = `
             <div class="border-b border-[#1A1A18]">
@@ -1418,7 +1401,7 @@
                       <p class="text-[14.5px] text-[#5C5A54] mt-2 leading-relaxed">${escapeHtml(c.scope)}</p>
                     </div>
                     <div class="col-span-9 col-start-3 sm:col-span-3 sm:col-start-auto font-mono-swiss text-[11px] uppercase tracking-[0.06em] text-[#5C5A54] sm:text-right">
-                      ${subs.length} Alt Kategori · ${artCount} Yazı
+                      ${subs.length} ${subs.length === 1 ? 'Subcategory' : 'Subcategories'} · ${artCount} ${artCount === 1 ? 'Article' : 'Articles'}
                     </div>
                     <div class="col-span-1 text-right font-mono-swiss text-lg font-semibold text-[#1A1A18]">
                       <span class="dir-arrow">→</span>
@@ -1432,7 +1415,7 @@
       } else if (cat && !sub) {
         const subs = cat.subcategories || [];
         if (subs.length === 0) {
-          bodyHtml = `<div class="border-b border-[#1A1A18] py-8 px-4 text-[#5C5A54] text-[14.5px]">Bu kategoride henüz alt kategori yok.</div>`;
+          bodyHtml = `<div class="border-b border-[#1A1A18] py-8 px-4 text-[#5C5A54] text-[14.5px]">No subcategories in this category yet.</div>`;
         } else {
           bodyHtml = `
             <div class="border-b border-[#1A1A18]">
@@ -1448,7 +1431,7 @@
                     <p class="text-[14.5px] text-[#5C5A54] mt-1">${escapeHtml(s.scope)}</p>
                   </div>
                   <div class="col-span-9 col-start-4 sm:col-span-2 sm:col-start-auto font-mono-swiss text-[11px] uppercase text-[#5C5A54] sm:text-right">
-                    ${(s.articles || []).length} Yazı
+                    ${(s.articles || []).length} ${(s.articles || []).length === 1 ? 'Article' : 'Articles'}
                   </div>
                   <div class="col-span-3 sm:col-span-1 text-right font-mono-swiss text-lg font-semibold">
                     <span class="dir-arrow">→</span>
@@ -1461,7 +1444,7 @@
       } else {
         const arts = sub.articles || [];
         if (arts.length === 0) {
-          bodyHtml = `<div class="border-b border-[#1A1A18] py-8 px-4 text-[#5C5A54] text-[14.5px]">Bu alt kategoride henüz yazı yok.</div>`;
+          bodyHtml = `<div class="border-b border-[#1A1A18] py-8 px-4 text-[#5C5A54] text-[14.5px]">No articles in this subcategory yet.</div>`;
         } else {
           bodyHtml = `
             <div class="border-b border-[#1A1A18]">
@@ -1476,10 +1459,10 @@
                       <span class="font-semibold" style="color:${escapeHtml(cat.accent)}">${escapeHtml(a.code)}</span>${a.date ? ` · ${escapeHtml(a.date)}` : ''}
                     </p>
                     <h3 class="text-xl sm:text-[23px] font-bold tracking-[-0.02em] leading-[1.24] text-[#1A1A18] mb-2">${escapeHtml(a.title)}</h3>
-                    <p class="text-[15px] leading-[1.6] text-[#5C5A54]"><strong class="text-[#1A1A18] font-medium">Başlık Açıklaması:</strong> ${escapeHtml(a.description)}</p>
+                    <p class="text-[15px] leading-[1.6] text-[#5C5A54]"><strong class="text-[#1A1A18] font-medium">Summary:</strong> ${escapeHtml(a.description)}</p>
                   </div>
                   <span class="font-mono-swiss text-[11.5px] uppercase tracking-[0.08em] font-semibold shrink-0 sm:mt-7">
-                    Oku <span class="dir-arrow">→</span>
+                    Read <span class="dir-arrow">→</span>
                   </span>
                 </button>
               `).join('')}
@@ -1519,8 +1502,8 @@
                 type="button"
                 data-copy="${escapeHtml(emailAddr)}"
                 onclick="copyContactText(this.dataset.copy)"
-                title="E-posta adresini kopyala"
-                aria-label="E-posta adresini kopyala"
+                title="Copy email address"
+                aria-label="Copy email address"
                 class="inline-flex items-center text-[#5C5A54] hover:text-[#A63A2B] transition-colors p-0.5"
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
@@ -1546,44 +1529,44 @@
 
           <div class="mt-8 pt-4 border-t border-[#D4CFC3] flex flex-wrap items-center justify-between gap-3 font-mono-swiss text-[11px] uppercase tracking-[0.08em] text-[#5C5A54]">
             <span>${escapeHtml(m.mastheadLine)}</span>
-            <span class="text-[#1A1A18] font-medium">${catCount} KATEGORİ · ${artCount} YAZI · ${prjCount} PROJE</span>
+            <span class="text-[#1A1A18] font-medium">${catCount} ${catCount === 1 ? 'CATEGORY' : 'CATEGORIES'} · ${artCount} ${artCount === 1 ? 'ARTICLE' : 'ARTICLES'} · ${prjCount} ${prjCount === 1 ? 'PROJECT' : 'PROJECTS'}</span>
           </div>
         </section>
 
-        <!-- BÖLÜM 01 / YAZILAR -->
+        <!-- BÖLÜM 01 / ARTICLES -->
         <section id="yazilar" class="pt-14 sm:pt-16">
           <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#1A1A18]">
             <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#1A1A18]">
-              <span class="font-mono-swiss text-[14px] font-semibold text-[#5C5A54] mr-2.5">01</span>YAZILAR
+              <span class="font-mono-swiss text-[14px] font-semibold text-[#5C5A54] mr-2.5">01</span>ARTICLES
             </h2>
             <span class="font-mono-swiss text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
-              Kategoriler
+              Categories
             </span>
           </div>
           ${renderYazilarDirectory()}
         </section>
 
-        <!-- BÖLÜM 02 / PROJELER -->
+        <!-- BÖLÜM 02 / PROJECTS -->
         <section id="projeler" class="pt-16 sm:pt-20">
           <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#1A1A18]">
             <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#1A1A18]">
-              <span class="font-mono-swiss text-[14px] font-semibold text-[#5C5A54] mr-2.5">02</span>PROJELER
+              <span class="font-mono-swiss text-[14px] font-semibold text-[#5C5A54] mr-2.5">02</span>PROJECTS
             </h2>
             <span class="font-mono-swiss text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
-              Kod · Proje Adı · Araçlar · Durum
+              Code · Project · Stack · Status
             </span>
           </div>
 
           <div class="border-b border-[#1A1A18] overflow-x-auto">
-            ${siteData.projects.length === 0 ? `<div class="py-8 px-4 text-[#5C5A54] text-[14.5px]">Henüz proje eklenmedi.</div>` : `
+            ${siteData.projects.length === 0 ? `<div class="py-8 px-4 text-[#5C5A54] text-[14.5px]">No projects added yet.</div>` : `
               <table class="w-full min-w-[680px] text-left border-collapse">
                 <thead>
                   <tr class="border-b border-[#D4CFC3] bg-[#EFECE4]/50 font-mono-swiss text-[11px] uppercase tracking-[0.06em] text-[#5C5A54]">
-                    <th class="py-2.5 px-3">Kod</th>
-                    <th class="py-2.5 px-3">Proje Adı</th>
-                    <th class="py-2.5 px-3">Araçlar</th>
-                    <th class="py-2.5 px-3">Kısa Açıklama</th>
-                    <th class="py-2.5 px-3 text-right">Durum</th>
+                    <th class="py-2.5 px-3">Code</th>
+                    <th class="py-2.5 px-3">Project</th>
+                    <th class="py-2.5 px-3">Stack</th>
+                    <th class="py-2.5 px-3">Description</th>
+                    <th class="py-2.5 px-3 text-right">Status</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[#D4CFC3]">
@@ -1602,11 +1585,11 @@
           </div>
         </section>
 
-        <!-- BÖLÜM 03 / HAKKIMDA -->
+        <!-- BÖLÜM 03 / ABOUT -->
         <section id="hakkimda" class="pt-16 sm:pt-20 pb-8">
           <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#1A1A18]">
             <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#1A1A18]">
-              <span class="font-mono-swiss text-[14px] font-semibold text-[#5C5A54] mr-2.5">03</span>HAKKIMDA
+              <span class="font-mono-swiss text-[14px] font-semibold text-[#5C5A54] mr-2.5">03</span>ABOUT
             </h2>
           </div>
 
@@ -1644,14 +1627,14 @@
         art.readTime || ''
       ].filter(Boolean).map(escapeHtml).join(' · ');
 
-      const endLine = ['SON', art.code, art.date || ''].filter(Boolean).map(escapeHtml).join(' · ');
+      const endLine = ['END', art.code, art.date || ''].filter(Boolean).map(escapeHtml).join(' · ');
 
       return `
         <article class="pt-6 pb-8">
-          <nav aria-label="Yazı yolu" class="border-b border-[#D4CFC3] pb-3 mb-8 flex items-center gap-2 overflow-x-auto no-scrollbar font-mono-swiss text-[11px] uppercase tracking-[0.08em]">
-            <button onclick="goHomeTop()" class="text-[#5C5A54] hover:text-[#1A1A18] shrink-0">ANA SAYFA</button>
+          <nav aria-label="Article breadcrumb" class="border-b border-[#D4CFC3] pb-3 mb-8 flex items-center gap-2 overflow-x-auto no-scrollbar font-mono-swiss text-[11px] uppercase tracking-[0.08em]">
+            <button onclick="goHomeTop()" class="text-[#5C5A54] hover:text-[#1A1A18] shrink-0">HOME</button>
             <span class="text-[#D4CFC3] shrink-0">/</span>
-            <button onclick="goToSection('yazilar', true)" class="text-[#5C5A54] hover:text-[#1A1A18] shrink-0">YAZILAR</button>
+            <button onclick="goToSection('yazilar', true)" class="text-[#5C5A54] hover:text-[#1A1A18] shrink-0">ARTICLES</button>
             <span class="text-[#D4CFC3] shrink-0">/</span>
             <button onclick="openDirCategory('${escapeHtml(cat.id)}')" class="text-[#5C5A54] hover:text-[#1A1A18] shrink-0">${escapeHtml(cat.name)}</button>
             <span class="text-[#D4CFC3] shrink-0">/</span>
@@ -1682,10 +1665,10 @@
             </p>
             <div class="flex flex-wrap items-center justify-between gap-4 font-mono-swiss text-[11.5px] uppercase tracking-[0.06em]">
               <button onclick="openDirSubcategory('${escapeHtml(cat.id)}', '${escapeHtml(sub.id)}')" class="font-semibold text-[#1A1A18] hover:underline underline-offset-4">
-                ← ${escapeHtml(sub.name)} dizinine dön
+                ← Back to ${escapeHtml(sub.name)}
               </button>
               <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="font-semibold text-[#1A1A18] hover:underline underline-offset-4">
-                ↑ Yukarı
+                ↑ Top
               </button>
             </div>
           </div>
@@ -1713,10 +1696,10 @@
 
       return `
         <article class="pt-6 pb-8">
-          <nav aria-label="Proje yolu" class="border-b border-[#D4CFC3] pb-3 mb-8 flex items-center gap-2 overflow-x-auto no-scrollbar font-mono-swiss text-[11px] uppercase tracking-[0.08em]">
-            <button onclick="goHomeTop()" class="text-[#5C5A54] hover:text-[#1A1A18] shrink-0">ANA SAYFA</button>
+          <nav aria-label="Project breadcrumb" class="border-b border-[#D4CFC3] pb-3 mb-8 flex items-center gap-2 overflow-x-auto no-scrollbar font-mono-swiss text-[11px] uppercase tracking-[0.08em]">
+            <button onclick="goHomeTop()" class="text-[#5C5A54] hover:text-[#1A1A18] shrink-0">HOME</button>
             <span class="text-[#D4CFC3] shrink-0">/</span>
-            <button onclick="goToSection('projeler')" class="text-[#5C5A54] hover:text-[#1A1A18] shrink-0">PROJELER</button>
+            <button onclick="goToSection('projeler')" class="text-[#5C5A54] hover:text-[#1A1A18] shrink-0">PROJECTS</button>
             <span class="text-[#D4CFC3] shrink-0">/</span>
             <span class="font-semibold text-[#1A1A18] shrink-0">${escapeHtml(p.code)}</span>
           </nav>
@@ -1732,15 +1715,15 @@
               ${escapeHtml(p.description)}
             </p>
             <div class="inline-flex flex-wrap gap-x-6 gap-y-2 pt-4 border-t border-[#D4CFC3] font-mono-swiss text-[11px] uppercase tracking-[0.06em]">
-              <span><span class="text-[#5C5A54]">Araçlar:</span> <strong class="text-[#1A1A18]">${escapeHtml(p.stack)}</strong></span>
-              <span><span class="text-[#5C5A54]">Durum:</span> <strong class="text-[#1A1A18]">${escapeHtml(p.status)}</strong></span>
+              <span><span class="text-[#5C5A54]">Stack:</span> <strong class="text-[#1A1A18]">${escapeHtml(p.stack)}</strong></span>
+              <span><span class="text-[#5C5A54]">Status:</span> <strong class="text-[#1A1A18]">${escapeHtml(p.status)}</strong></span>
             </div>
           </header>
 
           ${goalHtml ? `
             <div class="max-w-[820px]">
               <h2 class="doc-h2-first text-xl sm:text-2xl font-bold tracking-[-0.02em]" style="font-family:'Inter',sans-serif;">
-                <span class="font-mono-swiss text-[#5C5A54] mr-2 text-[14px]">01 /</span>Amaç ve Problem
+                <span class="font-mono-swiss text-[#5C5A54] mr-2 text-[14px]">01 /</span>Goal &amp; Problem
               </h2>
             </div>
             ${goalHtml}
@@ -1749,7 +1732,7 @@
           ${approachHtml ? `
             <div class="max-w-[820px]">
               <h2 class="${goalHtml ? 'doc-h2' : 'doc-h2-first'} text-xl sm:text-2xl font-bold tracking-[-0.02em]" style="font-family:'Inter',sans-serif;">
-                <span class="font-mono-swiss text-[#5C5A54] mr-2 text-[14px]">02 /</span>Teknik Yaklaşım
+                <span class="font-mono-swiss text-[#5C5A54] mr-2 text-[14px]">02 /</span>Technical Approach
               </h2>
             </div>
             ${approachHtml}
@@ -1759,16 +1742,16 @@
             <figure class="max-w-[920px] my-8 bg-[#EFECE4] border border-[#1A1A18] p-4 sm:p-5">
               ${p.diagram === 'ir-interaktif' ? `
                 <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-[#D4CFC3]">
-                  <span class="font-mono-swiss text-[11px] uppercase tracking-[0.08em] font-semibold">Şekil 01 · Etkileşimli Şema</span>
+                  <span class="font-mono-swiss text-[11px] uppercase tracking-[0.08em] font-semibold">Figure 01 · Interactive Diagram</span>
                   <div class="flex flex-wrap gap-2">
-                    <button class="swiss-toggle ${state.irMode === 'active' ? 'active-radar' : ''}" onclick="setIrMode('active')">Aktif Radar</button>
-                    <button class="swiss-toggle ${state.irMode === 'passive' ? 'active-ir' : ''}" onclick="setIrMode('passive')">Pasif IR</button>
+                    <button class="swiss-toggle ${state.irMode === 'active' ? 'active-radar' : ''}" onclick="setIrMode('active')">Active Radar</button>
+                    <button class="swiss-toggle ${state.irMode === 'passive' ? 'active-ir' : ''}" onclick="setIrMode('passive')">Passive IR</button>
                   </div>
                 </div>
               ` : ''}
               <div class="overflow-x-auto">${diagSvg}</div>
               <figcaption class="font-mono-swiss text-[11px] text-[#5C5A54] mt-3 pt-2.5 border-t border-[#D4CFC3]">
-                Şekil 01 — ${escapeHtml(p.title)} için kavramsal akış diyagramı.
+                Figure 01 — Conceptual flow diagram for ${escapeHtml(p.title)}.
               </figcaption>
             </figure>
           ` : ''}
@@ -1779,7 +1762,7 @@
           ` : `
             <div class="max-w-[820px]">
               <h2 class="doc-h2 text-xl sm:text-2xl font-bold tracking-[-0.02em]" style="font-family:'Inter',sans-serif;">
-                <span class="font-mono-swiss text-[#5C5A54] mr-2 text-[14px]">03 /</span>Kod ve Uygulama
+                <span class="font-mono-swiss text-[#5C5A54] mr-2 text-[14px]">03 /</span>Code &amp; Implementation
               </h2>
             </div>
             ${bodyHtml}
@@ -1787,14 +1770,14 @@
 
           <div class="mt-14 pt-6 border-t border-[#1A1A18]">
             <p class="font-mono-swiss text-[11px] uppercase tracking-[0.12em] text-[#5C5A54] text-center mb-6">
-              — SON · ${escapeHtml(p.code)} · ${escapeHtml(p.status)} —
+              — END · ${escapeHtml(p.code)} · ${escapeHtml(p.status)} —
             </p>
             <div class="flex flex-wrap items-center justify-between gap-4 font-mono-swiss text-[11.5px] uppercase tracking-[0.06em]">
               <button onclick="goToSection('projeler')" class="font-semibold text-[#1A1A18] hover:underline underline-offset-4">
-                ← Projeler listesine dön
+                ← Back to projects
               </button>
               <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="font-semibold text-[#1A1A18] hover:underline underline-offset-4">
-                ↑ Yukarı
+                ↑ Top
               </button>
             </div>
           </div>
@@ -1820,7 +1803,7 @@
         }
       } catch (e) {
         console.error('Sayfa çizilirken hata oluştu:', e);
-        root.innerHTML = `<div class="my-12 p-6 bg-[#EFECE4] border border-[#A63A2B] font-mono-swiss text-[12px] text-[#A63A2B]">Sayfa yüklenirken beklenmeyen bir hata oluştu. Lütfen sayfayı yenileyin.</div>`;
+        root.innerHTML = `<div class="my-12 p-6 bg-[#EFECE4] border border-[#A63A2B] font-mono-swiss text-[12px] text-[#A63A2B]">An unexpected error occurred while loading the page. Please refresh.</div>`;
         footer.classList.remove('hidden');
       }
     }
