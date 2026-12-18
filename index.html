@@ -2,7 +2,7 @@
 <html lang="tr"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mehmet Semih Akbaş Mühendislik Blogu</title>
+  <title>Mehmet Semih Akbaş Engineering Blog</title>
 
   <!-- Google Fonts: Türkçe (latin-ext) destekli Inter, Source Serif 4 ve IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -382,9 +382,9 @@
        ===================================================================== -->
   <script id="site-data" type="application/json">
 {
-  "savedAt": 1797631262356,
+  "savedAt": 1797631464933,
   "meta": {
-    "siteTitle": "Mehmet Semih Akbaş Mühendislik Blogu",
+    "siteTitle": "Mehmet Semih Akbaş Engineering Blog",
     "navBrand": "MEHMET SEMİH AKBAŞ",
     "ownerName": "Mehmet Semih Akbaş",
     "mastheadLine": "ARTICLES · PROJECTS · ABOUT",
@@ -1487,7 +1487,7 @@
     // ---------------------------------------------------------------------
     function renderHome() {
       const m = siteData.meta;
-      const { catCount, artCount, prjCount } = countStats();
+      const { artCount, prjCount } = countStats();
       const contactItems = (m.contacts || []).filter(c => c && c.label).map((c, idx, arr) => {
         const emailAddr = extractEmailAddress(c.url || '');
         const cleanUrl = emailAddr ? '' : sanitizeUrl(c.url || '');
@@ -1529,7 +1529,7 @@
 
           <div class="mt-8 pt-4 border-t border-[#D4CFC3] flex flex-wrap items-center justify-between gap-3 font-mono-swiss text-[11px] uppercase tracking-[0.08em] text-[#5C5A54]">
             <span>${escapeHtml(m.mastheadLine)}</span>
-            <span class="text-[#1A1A18] font-medium">${catCount} ${catCount === 1 ? 'CATEGORY' : 'CATEGORIES'} · ${artCount} ${artCount === 1 ? 'ARTICLE' : 'ARTICLES'} · ${prjCount} ${prjCount === 1 ? 'PROJECT' : 'PROJECTS'}</span>
+            <span class="text-[#1A1A18] font-medium">${artCount} ${artCount === 1 ? 'ARTICLE' : 'ARTICLES'} · ${prjCount} ${prjCount === 1 ? 'PROJECT' : 'PROJECTS'}</span>
           </div>
         </section>
 
